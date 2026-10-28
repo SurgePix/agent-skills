@@ -1,4 +1,5 @@
 # SurgePix Agent Skills — AI-Powered Image Processing for Agents
+<a href="https://www.producthunt.com/products/surgepix?embed=true&amp;utm_source=badge-top-post-badge&amp;utm_medium=badge&amp;utm_campaign=badge-surgepix" target="_blank" rel="noopener noreferrer"><img alt="SurgePix - AI visuals. Edit every layer. Agent-callable.  | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1282225&amp;theme=light&amp;period=daily&amp;t=1793174417718"></a>
 
 SurgePix is an AI image processing platform that lets you remove backgrounds, upload files, and automate image workflows — all from your AI agent or CLI.
 
