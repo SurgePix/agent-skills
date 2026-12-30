@@ -113,6 +113,8 @@ The SurgePix Agent Skills give AI agents (Claude, Codex, Cursor, Gemini, OpenCla
 | `surgepix-generate-presentation` | "generate ppt", "生成PPT" | Generate presentation → PPTX | [Try →](https://surgepix.ai/skills/generate-presentation) |
 | `surgepix-generate-logo` | "generate logo", "生成logo", "品牌logo" | Brand logo → PNG (transparent by default) | [Try →](https://surgepix.ai/skills/generate-brand-logo) |
 | `surgepix-generate-product-white-background` | 电商白底主图 | White Background Generator, multiple outputs → ZIP | [Try →](https://surgepix.ai/skills/generate-product-white-background) |
+| `surgepix-image-expander` | 图片扩图 | Image Expander, preserve original pixels and extend the scene | [Try →](https://surgepix.ai/skills/image-expander) |
+| `surgepix-upscale-image` | 图片清晰化 | Image Upscaler, improve clarity or increase resolution | [Try →](https://surgepix.ai/skills/upscale-image) |
 | `surgepix-generate-product-scene` | 商品场景展示 | Product Scene Generator, multiple outputs → ZIP | [Try →](https://surgepix.ai/skills/generate-product-scene) |
 | `surgepix-generate-gif` | "生成动图", "animate this photo", "animated sticker" | Text or one still → GIF, multiple outputs → ZIP | [Try →](https://surgepix.ai/skills/generate-gif) |
 | `surgepix-generate-storyboard` | "分镜头", "故事板", "storyboard", "分镜剧本" | Multi-shot storyboard → single PNG | [Try →](https://surgepix.ai/skills/generate-film-storyboards) |
@@ -140,7 +142,7 @@ The SurgePix Agent Skills give AI agents (Claude, Codex, Cursor, Gemini, OpenCla
 | 日本語 | Pass `--language jp` / `ja` | Write text params in Japanese |
 
 - **Do not default to Chinese on-image text** when the user prompts in English.
-- Applies to: `generate-illustrations`, `generate-xhs`, `generate-poster`, `generate-presentation`, `generate-logo` / `generate-product-white-background` / `generate-product-scene` / `generate-gif` / `generate-storyboard` / `image-edit` / `generate-photo-poetic-editorial` / `generate-restaged-cinematic` (prompt/script text), `image-translate`, `ppt-translate` (`--language` = target).
+- Applies to: `generate-illustrations`, `generate-xhs`, `generate-poster`, `generate-presentation`, `generate-logo` / `generate-product-white-background` / `generate-product-scene` / `image-expander` / `upscale-image` / `generate-gif` / `generate-storyboard` / `image-edit` / `generate-photo-poetic-editorial` / `generate-restaged-cinematic` (prompt/script text), `image-translate`, `ppt-translate` (`--language` = target).
 
 > Most task-producing skills expose a `--nowait` flag. With `--nowait false` (default) the script returns the final `download` URL in one call (image-translate waits on the API; others poll internally). With `--nowait true` the API returns a `taskId` immediately, which you resolve via the `surgepix-query-task` skill.
 
@@ -157,6 +159,8 @@ To install just the GIF, white background, or product scene skill, run the corre
 npx skills add https://github.com/SurgePix/agent-skills --skill surgepix-generate-gif
 npx skills add https://github.com/SurgePix/agent-skills --skill surgepix-generate-product-white-background
 npx skills add https://github.com/SurgePix/agent-skills --skill surgepix-generate-product-scene
+npx skills add https://github.com/SurgePix/agent-skills --skill surgepix-image-expander
+npx skills add https://github.com/SurgePix/agent-skills --skill surgepix-upscale-image
 ```
 
 Or clone manually:
