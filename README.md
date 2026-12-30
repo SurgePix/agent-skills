@@ -112,6 +112,9 @@ The SurgePix Agent Skills give AI agents (Claude, Codex, Cursor, Gemini, OpenCla
 | `surgepix-generate-poster` | "generate poster", "生成海报" | Generate event poster → PNG | [Try →](https://surgepix.ai/skills/generate-event-poster) |
 | `surgepix-generate-presentation` | "generate ppt", "生成PPT" | Generate presentation → PPTX | [Try →](https://surgepix.ai/skills/generate-presentation) |
 | `surgepix-generate-logo` | "generate logo", "生成logo", "品牌logo" | Brand logo → PNG (transparent by default) | [Try →](https://surgepix.ai/skills/generate-brand-logo) |
+| `surgepix-generate-product-white-background` | 电商白底主图 | White Background Generator, multiple outputs → ZIP | [Try →](https://surgepix.ai/skills/generate-product-white-background) |
+| `surgepix-generate-product-scene` | 商品场景展示 | Product Scene Generator, multiple outputs → ZIP | [Try →](https://surgepix.ai/skills/generate-product-scene) |
+| `surgepix-generate-gif` | "生成动图", "animate this photo", "animated sticker" | Text or one still → GIF, multiple outputs → ZIP | [Try →](https://surgepix.ai/skills/generate-gif) |
 | `surgepix-generate-storyboard` | "分镜头", "故事板", "storyboard", "分镜剧本" | Multi-shot storyboard → single PNG | [Try →](https://surgepix.ai/skills/generate-film-storyboards) |
 | `surgepix-image-edit` | "图片编辑", "改图", "重绘" (NOT 超现实主义风格 / 极简诗意风格) | General edit from references + prompt → PNG | [Try →](https://surgepix.ai/skills/image-Editing) |
 | `surgepix-generate-photo-poetic-editorial` | "极简诗意风格", "极简线条", "视觉记忆面板", "改成极简诗意", "poetic editorial" | Photo reference → **ivory abstract panel only** (no source photo in the output) PNG | [Try →](https://surgepix.ai/skills/generate-photo-poetic) |
@@ -137,7 +140,7 @@ The SurgePix Agent Skills give AI agents (Claude, Codex, Cursor, Gemini, OpenCla
 | 日本語 | Pass `--language jp` / `ja` | Write text params in Japanese |
 
 - **Do not default to Chinese on-image text** when the user prompts in English.
-- Applies to: `generate-illustrations`, `generate-xhs`, `generate-poster`, `generate-presentation`, `generate-logo` / `generate-storyboard` / `image-edit` / `generate-photo-poetic-editorial` / `generate-restaged-cinematic` (prompt/script text), `image-translate`, `ppt-translate` (`--language` = target).
+- Applies to: `generate-illustrations`, `generate-xhs`, `generate-poster`, `generate-presentation`, `generate-logo` / `generate-product-white-background` / `generate-product-scene` / `generate-gif` / `generate-storyboard` / `image-edit` / `generate-photo-poetic-editorial` / `generate-restaged-cinematic` (prompt/script text), `image-translate`, `ppt-translate` (`--language` = target).
 
 > Most task-producing skills expose a `--nowait` flag. With `--nowait false` (default) the script returns the final `download` URL in one call (image-translate waits on the API; others poll internally). With `--nowait true` the API returns a `taskId` immediately, which you resolve via the `surgepix-query-task` skill.
 
@@ -146,6 +149,14 @@ The SurgePix Agent Skills give AI agents (Claude, Codex, Cursor, Gemini, OpenCla
 Use `npx skills` to install (recommended):
 ```bash
 npx skills add SurgePix/agent-skills
+```
+
+To install just the GIF, white background, or product scene skill, run the corresponding command.
+
+```bash
+npx skills add https://github.com/SurgePix/agent-skills --skill surgepix-generate-gif
+npx skills add https://github.com/SurgePix/agent-skills --skill surgepix-generate-product-white-background
+npx skills add https://github.com/SurgePix/agent-skills --skill surgepix-generate-product-scene
 ```
 
 Or clone manually:
@@ -231,6 +242,30 @@ Generate a brand logo:
 node skills/surgepix-generate-logo/scripts/generate_logo.mjs \
   --brand-name "NovaByte" \
   --prompt "Minimal geometric monogram"
+```
+
+Create a product listing photo on a pure white background.
+
+```bash
+node skills/surgepix-generate-product-white-background/scripts/generate_product_white_background.mjs \
+  --reference ./mug.jpg \
+  --prompt "Change only the background to pure white. Keep the mug's size, position, framing and lighting unchanged. Add no shadows."
+```
+
+Generate two separate product photos using a café scene as a reference. The script returns a ZIP with the successful images.
+
+```bash
+node skills/surgepix-generate-product-scene/scripts/generate_product_scene.mjs \
+  --reference ./mug.jpg \
+  --scene-reference ./cafe.jpg \
+  --prompt "Place the mug on a wooden café table in soft window light. Keep its shape, color and logo unchanged." \
+  --count 2
+```
+
+Animate a mascot in a three-second loop:
+
+```bash
+node skills/surgepix-generate-gif/scripts/generate_gif.mjs --reference ./mascot.png --prompt "Wave in place, seamless loop" --frame-count 10 --duration 3
 ```
 
 Generate a storyboard from a shot script:
