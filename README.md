@@ -8,11 +8,11 @@ This repository contains the official SurgePix Agent Skills for AI coding enviro
 **Prefer a UI?** Every skill also runs in your browser — no setup — at **[surgepix.ai/skills](https://surgepix.ai/skills)**. Building an agent? See **[surgepix.ai/for-agents](https://surgepix.ai/for-agents)**.
 
 <!-- Capabilities banner: real skill outputs (.github/assets/examples.jpg). Click → surgepix.ai/skills -->
-[![What SurgePix agent skills produce — background removal, AI presentations, image translation, inpainting, logos, posters, storyboards, cinematic restage and more](.github/assets/examples.jpg)](https://surgepix.ai/skills?utm_source=github&utm_medium=readme&utm_campaign=skill_examples)
+[![SurgePix skill examples including background removal, presentations, translation, illustrations, product photos and animated stickers](.github/assets/examples.jpg)](https://surgepix.ai/skills?utm_source=github&utm_medium=readme&utm_campaign=skill_examples)
 
 ## Examples — what each skill makes
 
-Each of these was produced with a **single short skill call** — no giant prompt. The style, layout, and polish live inside the skill; your agent just says what it wants and gets a finished file back. The captions show the gist of each call.
+A **single short skill call** can generate a finished file. The captions show sample requests, and the GIF preview combines six separate animations.
 
 <table>
   <tr>
@@ -81,6 +81,23 @@ Each of these was produced with a **single short skill call** — no giant promp
       <a href="https://surgepix.ai/skills/ppt-translator?utm_source=github&utm_medium=readme&utm_campaign=skill_examples"><img src=".github/assets/ex-ppt-translate.jpg" width="240" alt="A deck translated from English to Spanish, layout kept"></a><br>
       <b>PPT Translator</b><br>
       <sub><code>deck.pptx --language es</code> → translated, layout kept</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="https://surgepix.ai/skills/generate-product-white-background?utm_source=github&utm_medium=readme&utm_campaign=skill_examples"><img src=".github/assets/ex-product-white-background.jpg" width="240" alt="A folding chair at a campsite and the same chair on a white background"></a><br>
+      <b>White Background</b><br>
+      <sub><code>chair.jpg</code> → listing photo on white</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="https://surgepix.ai/skills/generate-product-scene?utm_source=github&utm_medium=readme&utm_campaign=skill_examples"><img src=".github/assets/ex-product-scene.jpg" width="240" alt="A dog holding an orange flying disc indoors and fetching it in a park"></a><br>
+      <b>Product Scene</b><br>
+      <sub><code>"play fetch at the park"</code> → lifestyle photo</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="https://surgepix.ai/skills/generate-gif?utm_source=github&utm_medium=readme&utm_campaign=skill_examples"><img src=".github/assets/ex-gif.gif" width="240" alt="Six looping stickers of a purple mascot waving, laughing, saluting and reacting"></a><br>
+      <b>GIF Generator</b><br>
+      <sub><code>"animate this mascot"</code> → looping GIF stickers</sub>
     </td>
   </tr>
 </table>
